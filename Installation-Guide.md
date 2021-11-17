@@ -1,4 +1,3 @@
-# Installation Guide
 Follow these steps in order to deploy the ASP.NET Web API for Windows DHCP Server:
 
 ## Prepare a Windows Host
