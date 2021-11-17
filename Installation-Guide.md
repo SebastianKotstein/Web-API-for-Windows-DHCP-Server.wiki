@@ -11,3 +11,15 @@ On your domain controller, open 'Active Directory Users and Computers' and creat
 
 ### Add Service Account to DHCP Users
 Since `DHCP Users` is per default a local but not a domain group, we have to sign to the DHCP server host and open 'Computer Management' and then navigate to 'Local Users and Groups'. Open the 'Groups' folder and double click on 'DHCP Users'. Search for the created user account and add it as a group member to 'DHCP Users'. You may have to repeat these steps for all DHCP servers in your setup. Moreover, after adding the user account to the group 'DHCP Users', it might be necessary to sign in with this user account to a Windows machine in your domain such that these changes are applied.
+
+## Deploy the Web API in IIS
+Download this project and open it with Visual Studio. Right click on 'skotstein.net.dhcp.webapi' and then on 'Publish...'. Follow the instructions of the publishing process, which should generate the following files/directory under `bin\app.publish`:
+- `bin`
+- `Global.asax`
+- `Web.config`
+
+Copy the content of `bin\app.publish` to the prepared Windows host.
+
+On the prepared Windows host, open 'Internet Information Services (IIS) Manager'. Select your host in the navigation pane and make a right click on 'Sites'. In the context menu, click on 'Add Website...'. Choose a 'Site name' as well as the 'physical path' where the Web API should be hosted. This directory must contain the content of `bin\app.publish`. Optionally, specify the user that should access this directory (make sure that this user has the permission to do so) by clicking on 'Connect as...' (if you do not specify a user, make sure that IIS has access to this directory). Choose the interface type (either `HTTP` or `HTTPS`) and specify the IP address and the TCP/IP port that should be bind to this application as well as the host name of your application (e.g. `dhcp-api.mydomain.com`). If you choose `HTTPS` you might have to install a SSL certificate (see [Link](https://www.ssl247.de/kb/ssl-certificates/install/iis10)).
+
+###  
